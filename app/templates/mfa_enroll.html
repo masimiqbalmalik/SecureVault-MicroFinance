@@ -1,0 +1,19 @@
+{% extends "_auth.html" %}
+{% block title %}Set up two-step verification{% endblock %}
+{% block steps %}Step 2 of 2{% endblock %}
+{% block form %}
+<h1>Set up two-step verification</h1>
+<p class="lead">Your account needs an authenticator before first use. It takes about a minute.</p>
+<ol class="howto">
+  <li>Install Google Authenticator or Microsoft Authenticator.</li>
+  <li>Tap <b>Add account</b> and scan the code below.</li>
+  <li>Type the 6-digit code the app shows.</li>
+</ol>
+<div class="qr"><img src="{{ qr }}" alt="Authenticator QR code" width="180" height="180"></div>
+<p class="keyline">Can't scan? Enter this key: <code>{{ secret }}</code></p>
+<form method="post" action="{{ url_for('mfa_enroll') }}" autocomplete="off">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Code shown in the app<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required class="code" placeholder="000000"></label>
+  <button class="primary">Turn on two-step verification</button>
+</form>
+{% endblock %}

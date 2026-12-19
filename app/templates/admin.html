@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, avatar, card_head, sparkline %}
+{% block title %}Users &amp; health{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb">IT operations</p>
+    <h1>Users &amp; system health</h1>
+    <p class="intro">Unlock accounts and end sessions here. IT operations manages access but cannot open customer records.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="kpi"><span>Audit chain</span>{% if chain.ok %}<b>Intact</b><em>{{ chain.checked }} entries checked</em>{% else %}<b class="warnnum">Broken</b><em>at entry #{{ chain.first_bad_id }}</em>{% endif %}</div>
+  <div class="kpi"><span>Two-step coverage</span><b>{{ k.mfa }}<small>/ {{ k.users }}</small></b><em>accounts enrolled</em></div>
+  <div class="kpi"><span>Locked accounts</span><b class="{{ 'warnnum' if k.locked }}">{{ k.locked }}</b><em>{{ sessions_active }} active sessions</em></div>
+  <div class="kpi"><span>Security events, 7 days</span><b>{{ k.sec_7d }}</b>{{ sparkline(k.sec_series, 'clay') }}</div>
+</section>
+<section class="card">
+  {{ card_head('user', 'plum', 'Accounts', 'Staff are enrolled in person; customers enrol at first sign-in') }}
+  <table class="tbl">
+    <thead><tr><th>User</th><th>Role</th><th>Two-step</th><th class="r">Failed attempts</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+    <tr>
+      <td><div class="cellwho">{{ avatar(u.display_name, 'plum') }}<div>{{ u.display_name }}<span class="sub mono">{{ u.username }}</span></div></div></td>
+      <td><span class="role role-{{ u.role }}">{{ role_label(u.role) }}</span></td>
+      <td>{% if u.totp_enabled %}<span class="out out-success"><i></i>On</span>{% else %}<span class="out out-pending"><i></i>At first sign-in</span>{% endif %}</td>
+      <td class="r tnum">{{ u.failed_attempts }}</td>
+      <td>{% if is_locked(u) %}<span class="out out-locked"><i></i>Locked to {{ u.locked_until[11:16] }} UTC</span>{% else %}<span class="out out-success"><i></i>Active</span>{% endif %}</td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('admin_unlock', uid=u.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="ghost">Unlock</button></form>
+        <form method="post" action="{{ url_for('admin_revoke', uid=u.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="ghost">End sessions</button></form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf">Lockout: 5 failed attempts, 15 minutes</footer>
+</section>
+<section class="card">
+  {{ card_head('alert', 'clay', 'Recent security events', 'Blocked, denied, locked and detected outcomes') }}
+  <table class="tbl log">
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Outcome</th></tr></thead>
+    <tbody>
+    {% for a in alerts %}<tr><td class="tnum muted">{{ a.id }}</td><td class="tnum">{{ a.ts[5:19].replace('T',' ') }}</td><td>{{ a.actor }}</td><td class="mono">{{ a.action }}</td><td>{{ a.target }}</td><td><span class="out out-{{ a.outcome }}"><i></i>{{ a.outcome }}</span></td></tr>
+    {% else %}<tr><td colspan="6" class="muted">Nothing blocked or denied yet. Events appear here as soon as they happen.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf">Full history in the audit trail (compliance)</footer>
+</section>
+{% endblock %}

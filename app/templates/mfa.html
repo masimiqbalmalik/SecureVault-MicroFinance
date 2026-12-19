@@ -1,0 +1,13 @@
+{% extends "_auth.html" %}
+{% block title %}Two-step verification{% endblock %}
+{% block steps %}Step 2 of 2{% endblock %}
+{% block foot %}Lost your phone? Ask IT operations to reset your authenticator in person.{% endblock %}
+{% block form %}
+<h1>Enter your code</h1>
+<p class="lead">Open your authenticator app and type the 6-digit code shown for <b>{{ g.pending.username }}</b>.</p>
+<form method="post" action="{{ url_for('mfa') }}" autocomplete="off">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Authentication code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus class="code" placeholder="000000"></label>
+  <button class="primary">Verify and continue</button>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+[1/4] Generating master key and AES-256 data key (envelope encryption)...
+[2/4] Creating lab CA and ECDSA P-256 server certificate...
+[3/4] Creating database schema...
+[4/4] Seeding 24 customers, staff accounts and signed loan decisions...
+
+Done. Demo accounts (scan instance/totp_<user>.png into an authenticator app):
+  officer.amna    loan_officer  password: tundra-orchid-harbor-79      MFA: enrolled
+  officer.bilal   loan_officer  password: lantern-tundra-falcon-23     MFA: enrolled
+  auditor.sara    auditor       password: meadow-harbor-harbor-42      MFA: enrolled
+  itops.hamza     it_admin      password: falcon-saffron-cedar-19      MFA: enrolled
+  cust.ayesha     customer      password: tundra-cedar-glacier-18      MFA: enrolled
+  cust.usman      customer      password: lantern-glacier-glacier-94   MFA: enrols at first login
+
+Trust keys/tls/ca.crt on lab clients, then run:  python run.py   ->  https://localhost:8443

@@ -1,0 +1,2 @@
+{"ts": 1797683126.250298, "severity": "CRITICAL", "rule": "R1-PROTECTED-IP-SPOOFED", "ip": "192.168.56.10", "mac": "08:00:27:bb:00:22", "msg": "192.168.56.10 (protected) claimed by 08:00:27:bb:00:22; real MAC is 08:00:27:aa:00:10. Attacker's own IP: unknown"}
+{"ts": 1797683134.2520044, "severity": "ALERT", "rule": "R3-UNSOLICITED-FLOOD", "ip": "192.168.56.10", "mac": "08:00:27:bb:00:22", "msg": "08:00:27:bb:00:22 sent 5 unsolicited ARP replies in 10s (poisoning pattern)"}

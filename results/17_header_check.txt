@@ -1,0 +1,16 @@
+From:        SecureVault IT Service Desk <it-support@securevau1t-lab.com>
+Return-Path: <bounce@mailer-svc.example.net>
+Reply-To:    helpdesk-verify@example.org
+Subject:     [Action required] Your two-step verification expires today
+
+  [!] SPF = softfail  (sender not authenticated)
+  [!] DKIM = none  (sender not authenticated)
+  [!] DMARC = fail  (sender not authenticated)
+  [!] From domain securevau1t-lab.com != Return-Path domain mailer-svc.example.net
+  [!] Reply-To goes to a different domain: example.org
+  [!] Look-alike of our domain: securevau1t-lab.com vs securevault.lab
+  [!] Link 'Re-register my device at securevault.lab' points to 192.168.56.10, not securevault.lab
+  [!] Pressure wording: expires today, suspended, action required
+  [!] Asks for password/codes (IT never does this by email)
+
+Risk score 21  ->  PHISHING - quarantine and report

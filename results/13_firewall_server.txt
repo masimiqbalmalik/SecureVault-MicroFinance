@@ -1,0 +1,12 @@
+SecureVault server firewall policy  (lab subnet 192.168.56.0/24, app port 8443)
+Mode: DRY RUN (use -Apply as Administrator)
+
+  Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow -LogBlocked True -LogAllowed False -LogMaxSizeKilobytes 16384 -LogFileName '%systemroot%\system32\LogFiles\Firewall\securevault.log'
+  [ALLOW] New-NetFirewallRule -Action Allow -Direction Inbound -DisplayName SV-Allow-HTTPS-App -LocalPort 8443 -Protocol TCP -RemoteAddress 192.168.56.0/24
+  [ALLOW] New-NetFirewallRule -Action Allow -Direction Inbound -DisplayName SV-Allow-ICMP-Lab -IcmpType 8 -Protocol ICMPv4 -RemoteAddress 192.168.56.0/24
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-HTTP -LocalPort 80 -Protocol TCP
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-SMB -LocalPort 139,445 -Protocol TCP
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-NetBIOS -LocalPort 137,138 -Protocol UDP
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-RDP -LocalPort 3389 -Protocol TCP
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-WinRM -LocalPort 5985,5986 -Protocol TCP
+  [BLOCK] New-NetFirewallRule -Action Block -Direction Inbound -DisplayName SV-Block-App-Outside-Lab -LocalPort 8443 -Protocol TCP -RemoteAddress Internet

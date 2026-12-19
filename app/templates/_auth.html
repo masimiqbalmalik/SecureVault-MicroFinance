@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block mainclass %}auth{% endblock %}
+{% block flashes %}{% endblock %}
+{% block content %}
+<div class="authbox">
+  <p class="product">SecureVault Micro-Finance</p>
+  <div class="authcard">
+    <p class="steps">{% block steps %}{% endblock %}</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash flash-{{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block form %}{% endblock %}
+  </div>
+  <p class="authfoot">{% block foot %}IT will never ask for your password or authenticator code by email.{% endblock %}</p>
+</div>
+{% endblock %}

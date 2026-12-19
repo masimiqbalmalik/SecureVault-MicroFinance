@@ -1,0 +1,13 @@
+{% extends "_auth.html" %}
+{% block title %}Sign in{% endblock %}
+{% block steps %}Step 1 of 2{% endblock %}
+{% block form %}
+<h1>Sign in</h1>
+<p class="lead">For SecureVault staff and customers. You'll confirm with your authenticator app next.</p>
+<form method="post" action="{{ url_for('login') }}" autocomplete="off">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Username<input name="username" required maxlength="64" autofocus placeholder="e.g. officer.amna"></label>
+  <label>Password<input name="password" type="password" required></label>
+  <button class="primary">Continue</button>
+</form>
+{% endblock %}

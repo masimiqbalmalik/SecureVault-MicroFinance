@@ -1,0 +1,429 @@
+{
+  "passed": 70,
+  "failed": 0,
+  "total": 70,
+  "unit_tests_passed": 36,
+  "run_at": "2026-12-19 17:02",
+  "results": [
+    {
+      "area": "Authentication",
+      "test": "Root redirects to sign-in over HTTPS",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/login"
+    },
+    {
+      "area": "Authentication",
+      "test": "HSTS header present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Authentication",
+      "test": "CSP forbids framing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Authentication",
+      "test": "Wrong password shows generic message",
+      "pass": true,
+      "detail": "Invalid username or password, or the account is temporarily locked."
+    },
+    {
+      "area": "Authentication",
+      "test": "Unknown user shows the identical message (no enumeration)",
+      "pass": true,
+      "detail": "'Invalid username or password, or the account is temporarily locked.' vs 'Invalid username or password, or the account is temporarily locked.'"
+    },
+    {
+      "area": "Authentication",
+      "test": "Correct password leads to authenticator step, not into the app",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/mfa"
+    },
+    {
+      "area": "Authentication",
+      "test": "App pages unreachable before the code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Authentication",
+      "test": "Wrong authenticator code rejected",
+      "pass": true,
+      "detail": "That code is not valid (codes can only be used once)."
+    },
+    {
+      "area": "Authentication",
+      "test": "Password + valid code signs in to the officer queue",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/officer"
+    },
+    {
+      "area": "Authentication",
+      "test": "Sign out ends the session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Authentication",
+      "test": "First sign-in without an authenticator forces enrolment",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/mfa/enroll"
+    },
+    {
+      "area": "Authentication",
+      "test": "Enrolment page shows a QR code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Authentication",
+      "test": "Enrolment with the scanned key completes sign-in",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/me"
+    },
+    {
+      "area": "Authentication",
+      "test": "Enrolled customer signs in with the new authenticator",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/me"
+    },
+    {
+      "area": "Loan officer",
+      "test": "Queue shows every pending application",
+      "pass": true,
+      "detail": "17 shown, 17 in DB"
+    },
+    {
+      "area": "Loan officer",
+      "test": "Customer names are decrypted for officers",
+      "pass": true,
+      "detail": "Ahmed Khan"
+    },
+    {
+      "area": "Loan officer",
+      "test": "One-click approval of a small loan",
+      "pass": true,
+      "detail": "approved"
+    },
+    {
+      "area": "Loan officer",
+      "test": "Approval is signed and the Ed25519 signature verifies",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Loan officer",
+      "test": "Large loan with wrong step-up code is NOT decided",
+      "pass": true,
+      "detail": "pending"
+    },
+    {
+      "area": "Loan officer",
+      "test": "Large loan decided with a fresh step-up code",
+      "pass": true,
+      "detail": "rejected"
+    },
+    {
+      "area": "Loan officer",
+      "test": "CNIC search (blind index) finds the right customer",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/officer/customer/18"
+    },
+    {
+      "area": "Loan officer",
+      "test": "Full record shows the decrypted CNIC",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Loan officer",
+      "test": "Officer is denied the audit trail (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Loan officer",
+      "test": "Officer is denied IT administration (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Customer",
+      "test": "Customer sees their own decrypted record",
+      "pass": true,
+      "detail": "Omar Javed"
+    },
+    {
+      "area": "Customer",
+      "test": "Loan application is saved as pending",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Customer",
+      "test": "Confirmation shown after applying",
+      "pass": true,
+      "detail": "Application submitted. A loan officer will review it."
+    },
+    {
+      "area": "Customer",
+      "test": "Out-of-range amount rejected by the browser or the server",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Customer",
+      "test": "Customer denied another customer's record (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Customer",
+      "test": "Customer denied the officer queue (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Customer",
+      "test": "Customer denied the audit trail (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Session & integrity",
+      "test": "Session cookie is HttpOnly, Secure and SameSite=Strict",
+      "pass": true,
+      "detail": "{'name': 'sv_session', 'value': 'eyJfY3NyZiI6Ik1CNUt6Ynd4WjdCa1lSeThPZnNTQ1JOSXhjMVJodUVBcExGSkU0c0tpa2siLCJfcGVybWFuZW50Ijp0cnVlLCJzaWQiOiItMXo0Xzg2d2tDZWRjc0t"
+    },
+    {
+      "area": "Session & integrity",
+      "test": "Stolen cookie replayed from another browser is refused",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/login?next=/me"
+    },
+    {
+      "area": "Session & integrity",
+      "test": "Victim's session revoked after the replay attempt",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/login?next=/me"
+    },
+    {
+      "area": "Session & integrity",
+      "test": "Modified cookie signature is rejected with a clear message",
+      "pass": true,
+      "detail": "Your session could not be verified and has been ended. Please sign in again."
+    },
+    {
+      "area": "Session & integrity",
+      "test": "Cookie tampering written to the audit log",
+      "pass": true,
+      "detail": "['SESSION_COOKIE_TAMPERED', 'CUSTOMER_DATA_VIEW', 'LOGIN_SUCCESS', 'LOGIN_PASSWORD_OK', 'SESSION_BINDING_MISMATCH', 'CUSTOMER_DATA_VIEW']"
+    },
+    {
+      "area": "Session & integrity",
+      "test": "POST without CSRF token is rejected (400)",
+      "pass": true,
+      "detail": "400"
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "All signatures verify on a clean system",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Customer CNICs are masked for auditors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Break-glass without a proper reason is refused",
+      "pass": true,
+      "detail": "A break-glass reveal needs a written justification (15+ characters)."
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Break-glass with a reason reveals the full record",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Audit chain reported intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Break-glass reveal appears in the audit trail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "CSV export downloads with hash columns",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Compliance auditor",
+      "test": "Auditor denied the officer queue (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "IT operations",
+      "test": "Account locks after 5 failures, even the right password is refused",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/login"
+    },
+    {
+      "area": "IT operations",
+      "test": "IT sees the locked account",
+      "pass": true,
+      "detail": "Bilal Ahmed\nofficer.bilal\n\tLoan officer\tOn\t5\tLocked to 12:16 UTC\tUnlock End sessions"
+    },
+    {
+      "area": "IT operations",
+      "test": "IT can unlock it",
+      "pass": true,
+      "detail": "Account unlocked."
+    },
+    {
+      "area": "IT operations",
+      "test": "IT denied customer PII (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "IT operations",
+      "test": "IT denied the decision register (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "IT operations",
+      "test": "Unlocked officer signs in normally",
+      "pass": true,
+      "detail": "https://127.0.0.1:8443/officer"
+    },
+    {
+      "area": "Tamper detection",
+      "test": "Insider's direct UPDATE/DELETE blocked by triggers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Tamper detection",
+      "test": "Integrity check flags all three tampering types",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Tamper detection",
+      "test": "Auditor sees the tampered loan as INVALID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Tamper detection",
+      "test": "Auditor sees the broken hash chain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Tamper detection",
+      "test": "After restore every check passes again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Links created only for consenting participants",
+      "pass": true,
+      "detail": "AUTO: auto@securevault.lab           http://127.0.0.1:8092/t/RJO_2XJH43o6\nNOCONSENT: SKIPPED (no signed consent / no email). No link created.\n"
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Ready-to-send email draft generated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Email button opens the look-alike landing page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Typed password is never sent by the browser",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Submit lands on the debrief (red flags) page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Server logged the click and the submit",
+      "pass": true,
+      "detail": "[{'token': 'RJO_2XJH43o6', 'event': 'clicked', 'ts': 1797681704}, {'token': 'RJO_2XJH43o6', 'event': 'submitted', 'ts': 1797681704}]"
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Event log holds no password, IP or browser data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Phishing kit",
+      "test": "Unknown or forged link returns 404",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "ARP spoof of server and gateway raised as CRITICAL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "Single benign MAC change stays INFO (no false alarm)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "Sniffer reads the password on plain HTTP",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "Sniffer gets only ciphertext on HTTPS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "Forged email classified as PHISHING",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "area": "Network & email",
+      "test": "Unit/integration test suite passes",
+      "pass": true,
+      "detail": "....................................                                     [100%]\n36 passed in 25.62s\n"
+    }
+  ]
+}

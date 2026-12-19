@@ -1,0 +1,5 @@
+[OK]   Audit chain: 87 entries, head 856ec0bdad43f46caf236593...
+[OK]   Loan signatures: 26 of 26 decisions verified (Ed25519)
+[OK]   Encrypted fields: 120 AES-GCM fields authenticated
+
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,29 @@
+{
+  "participants": 3,
+  "clicked": 3,
+  "submitted": 3,
+  "reported": 0,
+  "rows": [
+    {
+      "participant": "P1",
+      "clicked": true,
+      "submitted": true,
+      "reported": false,
+      "seconds_click_to_submit": 90
+    },
+    {
+      "participant": "P2",
+      "clicked": true,
+      "submitted": true,
+      "reported": false,
+      "seconds_click_to_submit": 13
+    },
+    {
+      "participant": "P3",
+      "clicked": true,
+      "submitted": true,
+      "reported": false,
+      "seconds_click_to_submit": 10
+    }
+  ]
+}

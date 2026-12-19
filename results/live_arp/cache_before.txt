@@ -1,0 +1,4 @@
+=== WS1 ARP cache BEFORE attack ===
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.168.56.10            ether   08:00:27:aa:00:10   C                     eth0
+192.168.56.22            ether   08:00:27:bb:00:22   C                     eth0

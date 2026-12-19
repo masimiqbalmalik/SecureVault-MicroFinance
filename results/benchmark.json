@@ -1,0 +1,75 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "cores": 16,
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "results": {
+    "SHA-256 (unsalted, what NOT to do)": {
+      "ms": 0.0004,
+      "ops_per_sec": 2644243.5
+    },
+    "MD5 (legacy, what NOT to do)": {
+      "ms": 0.0004,
+      "ops_per_sec": 2323015.3
+    },
+    "Argon2id m=19MiB t=2 p=1  <- chosen": {
+      "ms": 25.2283,
+      "ops_per_sec": 39.6
+    },
+    "Argon2id m=46MiB t=1 p=1": {
+      "ms": 43.645,
+      "ops_per_sec": 22.9
+    },
+    "Argon2id m=64MiB t=3 p=1": {
+      "ms": 136.1507,
+      "ops_per_sec": 7.3
+    },
+    "PBKDF2-SHA256 600k iterations (alternative)": {
+      "ms": 185.225,
+      "ops_per_sec": 5.4
+    },
+    "AES-256-GCM encrypt one field  <- chosen": {
+      "ms": 0.0005,
+      "ops_per_sec": 1950420.3
+    },
+    "AES-256-GCM decrypt one field": {
+      "ms": 0.0004,
+      "ops_per_sec": 2345545.8
+    },
+    "AES-256-GCM encrypt 1 MiB": {
+      "ms": 0.6595,
+      "ops_per_sec": 1516.3
+    },
+    "aes_gcm_throughput_MBps": 1516.3,
+    "Ed25519 sign  <- chosen": {
+      "ms": 0.0285,
+      "ops_per_sec": 35066.9
+    },
+    "Ed25519 verify": {
+      "ms": 0.0875,
+      "ops_per_sec": 11433.9
+    },
+    "RSA-3072 PSS sign (rejected)": {
+      "ms": 1.6633,
+      "ops_per_sec": 601.2
+    },
+    "RSA-3072 PSS verify": {
+      "ms": 0.081,
+      "ops_per_sec": 12342.2
+    },
+    "RSA-3072 key generation": {
+      "ms": 303.7942,
+      "ops_per_sec": 3.3
+    },
+    "Ed25519 key generation": {
+      "ms": 0.0277,
+      "ops_per_sec": 36060.1
+    },
+    "ECDSA P-256 sign (TLS server cert)": {
+      "ms": 0.024,
+      "ops_per_sec": 41753.7
+    }
+  }
+}

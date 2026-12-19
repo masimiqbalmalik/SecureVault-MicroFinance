@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, avatar, status, card_head %}
+{% block title %}Customer record{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb"><a href="{{ url_for('officer_queue') }}">Loan queue</a> / Customer #{{ c.id }}</p>
+    <div class="titlerow">{{ avatar(c.full_name, 'teal') }}<h1>{{ c.full_name }}</h1></div>
+    <p class="intro">Full record, decrypted for you. This view has been written to the audit trail.</p>
+  </div>
+</div>
+{% if not c.integrity_ok %}
+<div class="alertcard">{{ icon('alert') }}<div><b>Integrity check failed for this record.</b><p>{{ c.error }}. The stored data no longer matches what was encrypted. Do not rely on it; the incident has been logged for compliance.</p></div></div>
+{% endif %}
+<div class="grid2">
+  <section class="card">
+    {{ card_head('user', 'indigo', 'Identity and contact') }}
+    <dl class="kv">
+      <dt>CNIC</dt><dd class="tnum">{{ c.national_id }}</dd>
+      <dt>Mobile</dt><dd class="tnum">{{ c.phone }}</dd>
+      <dt>Monthly income</dt><dd class="tnum">PKR {{ fmt(c.monthly_income) }}</dd>
+      <dt>Customer ID</dt><dd>{{ c.id }}</dd>
+    </dl>
+    <footer class="cf">Encrypted at rest · AES-256-GCM</footer>
+  </section>
+  <section class="card">
+    {{ card_head('history', 'ochre', 'Repayment history', 'Last six months') }}
+    <div class="months">
+      {% for h in c.repayment_history %}<div class="m m-{{ h.status }}"><span>{{ h.month[5:] }}</span><i></i><em>{{ h.status }}</em></div>{% endfor %}
+    </div>
+    <footer class="cf">{{ c.repayment_history|selectattr('status','equalto','late')|list|length }} late of {{ c.repayment_history|length }}</footer>
+  </section>
+</div>
+<section class="card">
+  {{ card_head('wallet', 'teal', 'Loans') }}
+  <table class="tbl">
+    <thead><tr><th>Loan</th><th class="r">Amount</th><th>Term</th><th>Purpose</th><th>Status</th><th>Decided by</th></tr></thead>
+    <tbody>
+    {% for l in loans %}<tr><td>#{{ l.id }}</td><td class="r tnum">{{ fmt(l.amount) }}</td><td>{{ l.term_months }} mo</td><td>{{ l.purpose }}</td><td>{{ status(l.status) }}</td><td>{{ l.decided_by or '' }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf"><a href="{{ url_for('officer_queue') }}">Back to the queue {{ icon('arrow', 14) }}</a></footer>
+</section>
+{% endblock %}

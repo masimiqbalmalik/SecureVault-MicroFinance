@@ -1,0 +1,8 @@
+ArpGuard  protected={'192.168.56.1': '08:00:27:00:00:01', '192.168.56.10': '08:00:27:aa:00:10'}
+  thresholds: flap>=2/60s, unsolicited>=5/10s
+
+Listening for ARP on eth0... Ctrl+C to stop
+12:25:26 [CRITICAL] R1-PROTECTED-IP-SPOOFED 192.168.56.10 (protected) claimed by 08:00:27:bb:00:22; real MAC is 08:00:27:aa:00:10. Attacker's own IP: unknown
+12:25:34 [ALERT   ] R3-UNSOLICITED-FLOOD 08:00:27:bb:00:22 sent 5 unsolicited ARP replies in 10s (poisoning pattern)
+
+Summary: ALERT=1, CRITICAL=1

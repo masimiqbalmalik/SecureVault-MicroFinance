@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, tile, avatar, sparkline, status, card_head %}
+{% block title %}Loan queue{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb">Lending</p>
+    <h1>Loan queue</h1>
+    <p class="intro">Review each application and decide. Loans up to PKR {{ fmt(step_up_amount) }} take one click; larger ones ask for a fresh authenticator code. Your decision is signed with your personal key.</p>
+  </div>
+  <form method="post" action="{{ url_for('officer_search') }}" class="search">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {{ icon('search', 16) }}<input name="cnic" placeholder="Find a customer by CNIC" required>
+  </form>
+</div>
+
+<section class="band">
+  <div class="kpi"><span>Waiting for a decision</span><b>{{ k.pending }}</b><em>oldest {{ k.oldest_days }} days</em></div>
+  <div class="kpi"><span>Value in queue</span><b>{{ short(k.pending_value) }}<small>PKR</small></b><em>{{ k.stepup }} need step-up</em></div>
+  <div class="kpi"><span>Decided, last 7 days</span><b>{{ k.decided_7d }}</b>{{ sparkline(k.series, 'gold') }}</div>
+  <div class="kpi"><span>Approval rate</span><b>{{ k.approval_rate }}<small>%</small></b><em>all signed decisions</em></div>
+</section>
+
+<section class="card">
+  {{ card_head('queue', 'teal', 'Applications', 'Oldest first. Instalment share is the monthly payment as a share of declared income.') }}
+  <div class="loans">
+  {% for q in queue %}
+    <article class="loan">
+      <div class="who">
+        {{ avatar(q.c.full_name, 'teal') }}
+        <div>
+          <a href="{{ url_for('officer_customer', cid=q.c.id) }}" class="cust">{{ q.c.full_name }}</a>
+          <p class="meta">Loan #{{ q.loan_id }} · {{ q.c.national_id }} · {{ q.purpose }}</p>
+        </div>
+      </div>
+      <div class="num"><b>PKR {{ fmt(q.amount) }}</b><span>{{ q.term }} months</span></div>
+      <div class="signals">
+        <span class="chip {{ 'chip-brick' if q.dti > 40 else 'chip-sage' }}">{{ q.dti }}% of income</span>
+        {% set late = q.c.repayment_history|selectattr('status','equalto','late')|list|length %}
+        <span class="chip {{ 'chip-ochre' if late else 'chip-slate' }}">{{ late }} late</span>
+        {% if q.amount > step_up_amount %}<span class="chip chip-ochre stepup">{{ icon('key', 13) }} Step-up</span>{% endif %}
+      </div>
+      <form method="post" action="{{ url_for('officer_decide', lid=q.loan_id) }}" class="decide">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="reason" aria-label="Reason">
+          <option value="Income supports instalment; clean repayment history">Affordable, clean history</option>
+          <option value="Instalment too high relative to income">Instalment too high</option>
+          <option value="Repeated late repayments">Repeated late payments</option>
+          <option value="Incomplete or inconsistent application">Incomplete application</option>
+        </select>
+        {% if q.amount > step_up_amount %}<input name="stepup_code" class="code-sm" placeholder="Code" maxlength="6" required aria-label="Authenticator code">{% endif %}
+        <button name="decision" value="rejected" class="reject">Reject</button>
+        <button name="decision" value="approved" class="approve">Approve</button>
+      </form>
+    </article>
+  {% else %}
+    <div class="empty"><p>The queue is clear. New applications appear here as customers submit them.</p></div>
+  {% endfor %}
+  </div>
+  <footer class="cf">{{ queue|length }} pending · sorted by date received</footer>
+</section>
+
+{% if decided %}
+<section class="card">
+  {{ card_head('seal', 'navy', 'Your recent decisions', 'Each one is signed with your Ed25519 key and can be verified by compliance.') }}
+  <table class="tbl">
+    <thead><tr><th>Loan</th><th class="r">Amount</th><th>Decision</th><th>When (UTC)</th><th>Signature</th></tr></thead>
+    <tbody>
+    {% for d in decided %}<tr><td>#{{ d.id }}</td><td class="r tnum">{{ fmt(d.amount) }}</td><td>{{ status(d.status) }}</td><td class="tnum">{{ d.decided_at[:16].replace('T',' ') }}</td><td><code>{{ d.signature[:22] }}…</code></td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf">Signatures are checked by compliance on every review</footer>
+</section>
+{% endif %}
+{% endblock %}

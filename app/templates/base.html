@@ -1,0 +1,38 @@
+{% from "_ui.html" import icon, avatar %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SecureVault{% endblock %} · SecureVault Micro-Finance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{{ 'app' if g.user else 'plain' }}{% endblock %}">
+{% if g.user %}
+<aside class="side">
+  <div class="brand">
+    <div><b>SecureVault</b><span>Micro-Finance</span></div>
+  </div>
+  <nav>
+        {% if has_perm('self:read') %}<a href="{{ url_for('customer_home') }}" class="{{ 'on' if request.endpoint == 'customer_home' }}">{{ icon('wallet') }}My account</a>{% endif %}
+    {% if has_perm('loan:decide') %}<a href="{{ url_for('officer_queue') }}" class="{{ 'on' if request.endpoint in ('officer_queue','officer_customer') }}">{{ icon('queue') }}Loan queue</a>{% endif %}
+    {% if has_perm('signature:verify') %}<a href="{{ url_for('audit_decisions') }}" class="{{ 'on' if request.endpoint in ('audit_decisions','audit_reveal') }}">{{ icon('seal') }}Decisions</a>{% endif %}
+    {% if has_perm('audit:read') %}<a href="{{ url_for('audit_log') }}" class="{{ 'on' if request.endpoint == 'audit_log' }}">{{ icon('chain') }}Audit trail</a>{% endif %}
+    {% if has_perm('user:manage') %}<a href="{{ url_for('admin_users') }}" class="{{ 'on' if request.endpoint == 'admin_users' }}">{{ icon('shield') }}Users &amp; health</a>{% endif %}
+  </nav>
+  <div class="me">
+    <div class="who"><b>{{ g.user.display_name }}</b><span>{{ role_label(g.user.role) }}</span></div>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="link" title="Sign out">{{ icon('logout', 17) }}<span class="sr">Sign out</span></button>
+    </form>
+  </div>
+</aside>
+{% endif %}
+<main class="{% block mainclass %}page{% endblock %}">
+  {% block flashes %}{% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash flash-{{ cat }}"><i></i>{{ m }}</div>{% endfor %}
+  {% endwith %}{% endblock %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

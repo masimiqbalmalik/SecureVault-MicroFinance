@@ -1,0 +1,23 @@
+Machine: Intel64 Family 6 Model 197 Stepping 2, GenuineIntel | 16 logical cores
+
+Operation                                                ms/op     ops/sec
+--------------------------------------------------------------------------
+SHA-256 (unsalted, what NOT to do)                       0.000   2,644,243
+MD5 (legacy, what NOT to do)                             0.000   2,323,015
+Argon2id m=19MiB t=2 p=1  <- chosen                     25.228          40
+Argon2id m=46MiB t=1 p=1                                43.645          23
+Argon2id m=64MiB t=3 p=1                               136.151           7
+PBKDF2-SHA256 600k iterations (alternative)            185.225           5
+AES-256-GCM encrypt one field  <- chosen                 0.001   1,950,420
+AES-256-GCM decrypt one field                            0.000   2,345,546
+AES-256-GCM encrypt 1 MiB                                0.660       1,516
+Ed25519 sign  <- chosen                                  0.029      35,067
+Ed25519 verify                                           0.087      11,434
+RSA-3072 PSS sign (rejected)                             1.663         601
+RSA-3072 PSS verify                                      0.081      12,342
+RSA-3072 key generation                                303.794           3
+Ed25519 key generation                                   0.028      36,060
+ECDSA P-256 sign (TLS server cert)                       0.024      41,754
+
+Argon2id chosen profile: 25 ms per login (user does not notice), but an offline attacker gets only ~40 guesses/sec/core vs 2,323,015/sec for MD5.
+Saved D:\Projects\SecureVault\results\benchmark.json

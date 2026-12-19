@@ -1,0 +1,34 @@
+{# Shared UI macros. Icons are original 24px line drawings (stroke = currentColor). #}
+{% macro icon(name, size=18) -%}
+<svg class="ico" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'queue' -%}<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>
+{%- elif name == 'user' -%}<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/>
+{%- elif name == 'seal' -%}<path d="M12 3l2.2 1.6 2.7-.2.9 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.9 2.6-2.7-.2L12 21l-2.2-1.6-2.7.2-.9-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.9-2.6 2.7.2z"/><path d="M9 12l2 2 4-4"/>
+{%- elif name == 'chain' -%}<path d="M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.2-1.2"/>
+{%- elif name == 'shield' -%}<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/>
+{%- elif name == 'lock' -%}<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+{%- elif name == 'key' -%}<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>
+{%- elif name == 'wallet' -%}<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2"/><circle cx="16" cy="13.5" r="1"/>
+{%- elif name == 'search' -%}<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>
+{%- elif name == 'eye' -%}<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>
+{%- elif name == 'download' -%}<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>
+{%- elif name == 'arrow' -%}<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == 'logout' -%}<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>
+{%- elif name == 'phone' -%}<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/>
+{%- elif name == 'history' -%}<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/>
+{%- elif name == 'alert' -%}<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro tile(name, mod) -%}{%- endmacro %}
+
+{% macro avatar(name, mod='') -%}{%- endmacro %}
+
+{% macro sparkline(values, cls='') -%}{%- endmacro %}
+
+{% macro status(s) -%}<span class="st st-{{ s }}">{{ s|capitalize }}</span>{%- endmacro %}
+
+{% macro card_head(name, mod, title, sub='') -%}
+<header class="ch"><h2>{{ title }}</h2>{% if sub %}<p>{{ sub }}</p>{% endif %}</header>
+{%- endmacro %}

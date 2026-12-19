@@ -1,0 +1,59 @@
+========================================================================
+ 1. KEY GENERATION (envelope encryption)
+========================================================================
+master.key   : 256-bit random key  8384f6d855842bb172bab9ce...
+dek.wrapped  : AES-256 data key, wrapped by HKDF(master,'kek') with AES-GCM (60 bytes)
+sub-keys     : audit-chain HMAC, blind-index HMAC, session-cookie HMAC (all HKDF-SHA256)
+
+========================================================================
+ 2. ENCRYPT A CUSTOMER RECORD AT REST (AES-256-GCM, per-field nonce, AAD = row+column)
+========================================================================
+full_name       plaintext: Ayesha Khan        -> stored: v1:Ee13UTJG1l/QgPJ/SlNRB7Y3TvIbOuAuOmR3nKDr9e3...
+national_id     plaintext: 35202-1234567-1    -> stored: v1:AEZEjSpp8WI+LqyebAl1B7rek9sTfCBc5UhwVbHd1cm...
+monthly_income  plaintext: 85000              -> stored: v1:CoKCeTq56uF82C4YzzIipp677KTwsf4MRi6Ba0JJPZx...
+
+Same name encrypted twice gives different ciphertext (random nonce):
+  v1:Ee13UTJG1l/QgPJ/SlNRB7Y3TvIbOuAuOmR3n
+  v1:CluB2F3AQdJjIVv6gyUHaya0bTgU5/vgrXtfI
+
+========================================================================
+ 3. DECRYPT (authorised application path)
+========================================================================
+full_name       -> Ayesha Khan
+national_id     -> 35202-1234567-1
+monthly_income  -> 85000
+
+========================================================================
+ 4. ATTACK: flip one byte of the stored ciphertext
+========================================================================
+BLOCKED  -> IntegrityError: ciphertext for customers:1:national_id failed authentication (tampered or moved)
+
+========================================================================
+ 5. ATTACK: copy customer 1's CNIC ciphertext into customer 2's row
+========================================================================
+BLOCKED  -> IntegrityError: ciphertext for customers:2:national_id failed authentication (tampered or moved)
+
+========================================================================
+ 6. PASSWORD HASHING (Argon2id m=19 MiB, t=2, p=1)
+========================================================================
+hash     : $argon2id$v=19$m=19456,t=2,p=1$ylqd9GvMCsADqgyxe2Oz5w$8qh+EDyfYeDwsnTfbr80mxo7VlogjgSTVJevqq8tDMQ
+verify correct password : True
+verify wrong password   : False
+
+========================================================================
+ 7. DIGITAL SIGNATURE ON A LOAN DECISION (Ed25519)
+========================================================================
+public key : 2986d625f65443d0584ab4ccdaace59622830f1dbc273df627d621321a9c1447
+signature  : AYEBdQK45j+FjgCWLmGhu7OxvQirGcAaPvrsu4m0K17atSbF5xX33GdXgPn4EqR+7QNS8zdbOONBhhTUhpPdCw==
+verify original decision            : True
+verify after amount changed to 1.2M : False   <- tampering detected
+
+========================================================================
+ 8. WHAT AN ATTACKER WHO STEALS THE DATABASE FILE SEES
+========================================================================
+{
+  "id": 1,
+  "full_name_enc": "v1:sW3nwGuNNH/oAxpeEiGC3AMsZ+jJ2K6JtcW6mwFin09ZkRC...",
+  "national_id_enc": "v1:uUUA8oPgRGGlrVybkhPYea11qVnW3aDXWZYQBc6cZnL2SQ2...",
+  "monthly_income_enc": "v1:KaOifVvuGzRU5B8xZumkQ49C5Fa0SUQ8lbfYIvOjtPNkHQ=..."
+}

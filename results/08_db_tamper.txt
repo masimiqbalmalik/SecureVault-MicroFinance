@@ -1,0 +1,24 @@
+Backed up clean database to securevault.clean.db
+
+Target: loan #7  amount PKR 535,000  status=rejected  signed by officer.bilal
+
+--- Step 1: insider tries a normal UPDATE ---
+PREVENTED  UPDATE loans SET status='approved', amount=amount*4 WHE -> decided loans are immutable
+PREVENTED  UPDATE audit_log SET actor='officer.bilal' WHERE id=5   -> audit_log is append-only
+PREVENTED  DELETE FROM audit_log WHERE id=6                        -> audit_log is append-only
+
+--- Step 2: insider has DB-admin rights, drops the triggers and edits anyway ---
+EDITED     loan #7 -> approved, amount x4
+EDITED     audit entry #5 -> actor changed (cover tracks)
+EDITED     customer 3 CNIC ciphertext replaced with customer 2's
+
+--- Step 3: nightly integrity check (scripts/verify_integrity.py) ---
+[FAIL] Audit chain broken at entry #5: content does not match its HMAC (row edited)
+[FAIL] Loan signatures: 1 of 26 INVALID -> loans [7]
+[FAIL] Encrypted fields: 1 failed authentication -> ['customer 3.national_id']
+
+RESULT: TAMPERING DETECTED (3 check(s) failed)
+(exit code 2)
+
+The app also shows this live: auditors see INVALID on the loan, a red chain-broken banner, and the officer sees an integrity failure on customer 3.
+Run with --restore to put the clean database back.

@@ -1,0 +1,13 @@
+ArpGuard  protected={'192.168.56.1': '08:00:27:00:00:01', '192.168.56.10': '08:00:27:aa:00:10'}
+  thresholds: flap>=2/60s, unsolicited>=5/10s
+
+13:00:05 [INFO    ] R2-MAC-CHANGED 192.168.56.30 moved 08:00:27:cc:00:30 -> 08:00:27:cc:99:30 (single change: DHCP/NIC swap is normal, watching)
+13:00:20 [CRITICAL] R1-PROTECTED-IP-SPOOFED 192.168.56.1 (protected) claimed by 08:00:27:de:ad:22; real MAC is 08:00:27:00:00:01. Attacker's own IP: 192.168.56.22
+13:00:20 [CRITICAL] R1-PROTECTED-IP-SPOOFED 192.168.56.10 (protected) claimed by 08:00:27:de:ad:22; real MAC is 08:00:27:aa:00:10. Attacker's own IP: 192.168.56.22
+13:00:24 [ALERT   ] R3-UNSOLICITED-FLOOD 08:00:27:de:ad:22 sent 5 unsolicited ARP replies in 10s (poisoning pattern)
+13:00:26 [ALERT   ] R3-UNSOLICITED-FLOOD 08:00:27:de:ad:22 sent 6 unsolicited ARP replies in 10s (poisoning pattern)
+
+Analysed 56 packets (49 ARP) from results/lab_capture.pcap
+
+Summary: ALERT=2, CRITICAL=2, INFO=1
+WARNING: No libpcap provider available ! pcap won't be used

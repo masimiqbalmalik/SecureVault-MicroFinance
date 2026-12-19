@@ -1,0 +1,10 @@
+{
+  "solo": false,
+  "phish_self_run": true,
+  "members": [
+    {"name": "Muhammad Asim Iqbal", "reg_no": "SP25-BAI-039"},
+    {"name": "Abdul Rehman", "reg_no": "SP25-BAI-002"},
+    {"name": "Husnain Abbas", "reg_no": "SP25-BAI-020"}
+  ],
+  "facilitator": "One team member (self-run, automated landing server)"
+}

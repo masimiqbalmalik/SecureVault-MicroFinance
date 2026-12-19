@@ -1,0 +1,43 @@
+===================================================================== test session starts =====================================================================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\SecureVault\.venv\Scripts\python.exe
+rootdir: D:\Projects\SecureVault
+collecting ... collected 36 items
+
+tests/test_security.py::test_passwords_stored_as_argon2id PASSED                                                                                         [  2%]
+tests/test_security.py::test_same_password_gives_different_hashes PASSED                                                                                 [  5%]
+tests/test_security.py::test_password_policy_rejects_weak PASSED                                                                                         [  8%]
+tests/test_security.py::test_password_alone_is_not_enough PASSED                                                                                         [ 11%]
+tests/test_security.py::test_full_login_with_totp PASSED                                                                                                 [ 13%]
+tests/test_security.py::test_totp_replay_rejected PASSED                                                                                                 [ 16%]
+tests/test_security.py::test_lockout_after_five_failures PASSED                                                                                          [ 19%]
+tests/test_security.py::test_unknown_user_same_message PASSED                                                                                            [ 22%]
+tests/test_security.py::test_first_login_forces_mfa_enrolment PASSED                                                                                     [ 25%]
+tests/test_security.py::test_pii_encrypted_at_rest PASSED                                                                                                [ 27%]
+tests/test_security.py::test_ciphertext_tamper_detected PASSED                                                                                           [ 30%]
+tests/test_security.py::test_ciphertext_swapped_between_customers_detected PASSED                                                                        [ 33%]
+tests/test_security.py::test_modified_cookie_is_rejected_and_logged PASSED                                                                               [ 36%]
+tests/test_security.py::test_stolen_cookie_other_browser_rejected PASSED                                                                                 [ 38%]
+tests/test_security.py::test_idle_timeout PASSED                                                                                                         [ 41%]
+tests/test_security.py::test_csrf_required PASSED                                                                                                        [ 44%]
+tests/test_security.py::test_decision_signature_detects_db_tampering PASSED                                                                              [ 47%]
+tests/test_security.py::test_decided_loan_update_blocked_by_trigger PASSED                                                                               [ 50%]
+tests/test_security.py::test_audit_chain_detects_edit_and_delete PASSED                                                                                  [ 52%]
+tests/test_security.py::test_audit_chain_detects_deleted_row PASSED                                                                                      [ 55%]
+tests/test_security.py::test_rbac_matrix[cust.ayesha-/officer-403] PASSED                                                                                [ 58%]
+tests/test_security.py::test_rbac_matrix[cust.ayesha-/audit/log-403] PASSED                                                                              [ 61%]
+tests/test_security.py::test_rbac_matrix[cust.ayesha-/customer/3-403] PASSED                                                                             [ 63%]
+tests/test_security.py::test_rbac_matrix[cust.ayesha-/me-200] PASSED                                                                                     [ 66%]
+tests/test_security.py::test_rbac_matrix[officer.amna-/audit/log-403] PASSED                                                                             [ 69%]
+tests/test_security.py::test_rbac_matrix[officer.amna-/officer/customer/3-200] PASSED                                                                    [ 72%]
+tests/test_security.py::test_rbac_matrix[auditor.sara-/officer/customer/3-403] PASSED                                                                    [ 75%]
+tests/test_security.py::test_rbac_matrix[auditor.sara-/audit/decisions-200] PASSED                                                                       [ 77%]
+tests/test_security.py::test_rbac_matrix[auditor.sara-/audit/log-200] PASSED                                                                             [ 80%]
+tests/test_security.py::test_rbac_matrix[itops.hamza-/officer/customer/3-403] PASSED                                                                     [ 83%]
+tests/test_security.py::test_rbac_matrix[itops.hamza-/admin-200] PASSED                                                                                  [ 86%]
+tests/test_security.py::test_auditor_sees_masked_pii PASSED                                                                                              [ 88%]
+tests/test_security.py::test_break_glass_requires_justification_and_is_logged PASSED                                                                     [ 91%]
+tests/test_security.py::test_step_up_required_for_large_loans PASSED                                                                                     [ 94%]
+tests/test_security.py::test_officer_decision_is_signed_and_verifiable PASSED                                                                            [ 97%]
+tests/test_security.py::test_security_headers PASSED                                                                                                     [100%]
+
+===================================================================== 36 passed in 13.12s =====================================================================

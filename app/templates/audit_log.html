@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, card_head, sparkline %}
+{% block title %}Audit trail{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb">Compliance</p>
+    <h1>Audit trail</h1>
+    <p class="intro">Every sign-in, record view and decision, chained with HMAC-SHA256 so any edit or deletion shows up. Entries hold IDs only, never customer data, so the export is safe to send to the regulator.</p>
+  </div>
+  <a class="btn" href="{{ url_for('audit_export') }}">{{ icon('download', 16) }}Export CSV</a>
+</div>
+<section class="band">
+  <div class="kpi"><span>Chain status</span>{% if result.ok %}<b>Intact</b><em class="mono">head {{ result.head[:12] }}</em>{% else %}<b class="warnnum">Broken</b><em>at entry #{{ result.first_bad_id }}</em>{% endif %}</div>
+  <div class="kpi"><span>Entries recorded</span><b>{{ k.total }}</b>{{ sparkline(k.series, 'gold') }}</div>
+  <div class="kpi"><span>Security events, 7 days</span><b>{{ k.sec_7d }}</b>{{ sparkline(k.sec_series, 'clay') }}</div>
+  <div class="kpi"><span>Customer-record views</span><b>{{ k.views }}</b><em>{{ k.break_glass }} break-glass</em></div>
+</section>
+{% if not result.ok %}
+<div class="alertcard">{{ icon('alert') }}<div><b>Hash chain broken at entry #{{ result.first_bad_id }}.</b><p>{{ result.reason|capitalize }}. The {{ result.checked }} entries before it are intact. Someone changed the log outside the application.</p></div></div>
+{% endif %}
+<section class="card">
+  {{ card_head('chain', 'ochre', 'Latest entries', 'Newest first · last 150 shown, export for the full log') }}
+  <table class="tbl log">
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Outcome</th><th>Hash</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr class="{{ 'row-bad' if (not result.ok and r.id == result.first_bad_id) }}">
+      <td class="tnum muted">{{ r.id }}</td><td class="tnum">{{ r.ts[5:19].replace('T',' ') }}</td>
+      <td>{{ r.actor }}<span class="sub">{{ r.role }}</span></td>
+      <td class="mono">{{ r.action }}</td><td>{{ r.target }}</td>
+      <td><span class="out out-{{ r.outcome }}"><i></i>{{ r.outcome }}</span></td>
+      <td class="mono muted">{{ r.hash[:10] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf">{{ result.checked }} entries verified on this load</footer>
+</section>
+{% endblock %}

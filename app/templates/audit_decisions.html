@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, avatar, status, card_head, sparkline %}
+{% block title %}Loan decisions{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb">Compliance</p>
+    <h1>Loan decisions</h1>
+    <p class="intro">Every decision with its officer signature checked against the stored record. Customer identity is masked; reveal one only with a documented reason. The reveal is logged against your name.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="kpi"><span>Signed decisions</span><b>{{ k.total }}</b>{{ sparkline(k.series, 'gold') }}</div>
+  <div class="kpi"><span>Signatures valid</span><b class="{{ 'warnnum' if bad }}">{{ k.verified }}<small>/ {{ k.total }}</small></b><em>{{ 'all verified' if not bad else bad ~ ' failed' }}</em></div>
+  <div class="kpi"><span>Approved value</span><b>{{ short(k.approved_value) }}<small>PKR</small></b><em>{{ k.approval_rate }}% approval rate</em></div>
+  <div class="kpi"><span>Break-glass reveals</span><b>{{ k.break_glass }}</b><em>{{ k.officers }} signing officers</em></div>
+</section>
+{% if bad %}
+<div class="alertcard">{{ icon('alert') }}<div><b>{{ bad }} decision{{ 's' if bad > 1 }} failed signature verification.</b><p>The stored record no longer matches what the officer signed. Treat it as tampering: preserve the database copy and escalate to management.</p></div></div>
+{% endif %}
+<section class="card">
+  {{ card_head('seal', 'ochre', 'Decision register', 'Newest first · Ed25519 signatures verified on every load') }}
+  <table class="tbl">
+    <thead><tr><th>Loan</th><th>Customer</th><th class="r">Amount</th><th>Decision</th><th>Officer</th><th>Decided (UTC)</th><th>Signature</th><th>Reveal identity</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+    <tr class="{{ 'row-bad' if not it.valid }}">
+      <td>#{{ it.l.id }}</td>
+      <td><div class="cellwho">{{ avatar(it.c.full_name, 'slate') }}<div>{{ it.c.full_name }}<span class="sub tnum">{{ it.c.national_id }}</span></div></div></td>
+      <td class="r tnum">{{ fmt(it.l.amount) }}</td>
+      <td>{{ status(it.l.status) }}<span class="sub">{{ it.l.decision_reason }}</span></td>
+      <td>{{ it.l.decided_by }}<span class="sub mono">{{ it.l.signer_fpr }}</span></td>
+      <td class="tnum">{{ it.l.decided_at[:16].replace('T',' ') }}</td>
+      <td>{% if it.valid %}<span class="sig sig-ok">{{ icon('seal', 14) }}Valid</span>{% else %}<span class="sig sig-bad">{{ icon('alert', 14) }}Invalid</span>{% endif %}</td>
+      <td>
+        <form method="post" action="{{ url_for('audit_reveal', cid=it.c.id) }}" class="reveal">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input name="justification" placeholder="Case reference" required>
+          <button title="Reveal">{{ icon('eye', 15) }}</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <footer class="cf"><a href="{{ url_for('audit_log') }}">Open the audit trail {{ icon('arrow', 14) }}</a></footer>
+</section>
+{% endblock %}

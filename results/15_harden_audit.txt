@@ -1,0 +1,21 @@
+Area     Check                                                    Status Detail                                        
+----     -----                                                    ------ ------                                        
+Firewall Domain profile on, inbound default block                 PASS   Enabled=True Inbound=NotConfigured            
+Firewall Private profile on, inbound default block                PASS   Enabled=True Inbound=NotConfigured            
+Firewall Public profile on, inbound default block                 PASS   Enabled=True Inbound=NotConfigured            
+Malware  Defender real-time protection                            PASS   RealTime=True                                 
+Malware  Signatures updated in last 3 days                        PASS   0 day(s) old                                  
+Network  SMBv1 disabled                                           PASS   SMB1=False                                    
+Network  Remote Desktop disabled                                  PASS   fDenyTSConnections=1                          
+Endpoint UAC enabled                                              PASS   EnableLUA=1                                   
+Accounts Guest account disabled                                   PASS   Enabled=False                                 
+Accounts Local min password length >= 12                          WARN   min=0                                         
+Accounts Local lockout threshold set                              PASS   threshold=10                                  
+Endpoint Auto screen lock <= 900 s                                WARN   InactivityTimeoutSecs=                        
+Data     BitLocker on system drive                                INFO   needs Administrator                           
+Patching Update installed in last 45 days                         PASS   KB5143579 6 day(s) ago                        
+Network  No risky ports listening on LAN (21,23,80,445,3389,5985) WARN   listening: 135,139,445,2179,5040,49664,49665,4
+                                                                         9666,49667,49668,49669                        
+
+
+PASS=11  WARN=3  FAIL=0   (fix with network\harden_windows.ps1 -Apply)

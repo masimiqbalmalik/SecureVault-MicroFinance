@@ -1,0 +1,7 @@
+SecureVault workstation policy
+Mode: DRY RUN (use -Apply as Administrator)
+  Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow -LogBlocked True
+  New-NetFirewallRule -DisplayName 'SV-WS-Block-Outbound-SMB-NonLab' -Direction Outbound -Action Block -Protocol TCP -RemotePort 139,445 -RemoteAddress Internet -Group SecureVault
+  New-NetFirewallRule -DisplayName 'SV-WS-Block-Inbound-RDP' -Direction Inbound -Action Block -Protocol TCP -LocalPort 3389 -Group SecureVault
+  Remove-NetNeighbor -IPAddress 192.168.56.10 -InterfaceAlias 'Ethernet' -Confirm:$false -ErrorAction SilentlyContinue
+  New-NetNeighbor -IPAddress 192.168.56.10 -LinkLayerAddress 08-00-27-aa-00-10 -InterfaceAlias 'Ethernet' -State Permanent

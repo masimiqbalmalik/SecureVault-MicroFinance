@@ -1,0 +1,22 @@
+# --- Python / environment ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Secrets & live instance data (NEVER commit) ---
+keys/
+instance/
+phishing/participants.csv
+
+# --- Runtime logs & per-run state ---
+results/server.log
+results/phish_server.log
+results/totp_used_steps.json
+results/phishing_events.jsonl
+results/phish_base_url.txt
+results/outbox/
+
+# --- Build artifacts (not source) ---
+dist/
+screenshots.zip

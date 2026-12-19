@@ -1,0 +1,15 @@
+Return-Path: <bounce@mailer-svc.example.net>
+Authentication-Results: mx.securevault.lab; spf=softfail smtp.mailfrom=mailer-svc.example.net; dkim=none; dmarc=fail header.from=securevau1t-lab.com
+From: SecureVault IT Service Desk <it-support@securevau1t-lab.com>
+Reply-To: helpdesk-verify@example.org
+To: participant@securevault.lab
+Subject: [Action required] Your two-step verification expires today
+Date: Fri, 19 Dec 2026 08:12:00 +0500
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Dear Colleague,</p>
+<p>All two-step verification devices must be re-registered before 5:00 PM today. Accounts that are not re-registered will be suspended.</p>
+<p><a href="http://192.168.56.10:8081/t/EXAMPLE">Re-register my device at securevault.lab</a></p>
+<p>You will need your SecureVault password.</p>
+<p>IT Service Desk</p></body></html>

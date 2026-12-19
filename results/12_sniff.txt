@@ -1,0 +1,19 @@
+Sniffed 7 TCP packets with payload from results/lab_capture.pcap
+
+[!] CLEARTEXT  192.168.56.21 -> 192.168.56.10:80
+      POST /legacy/login HTTP/1.1
+      Host: 192.168.56.10
+      Content-Type: application/x-www-form-urlencoded
+      Content-Length: 50
+      
+      username=officer.amna&password=Legacy-Portal-Pass1
+    => attacker captured password: 'Legacy-Portal-Pass1'
+
+[ok] TLS       6 packets to :8443, 3102 bytes
+      first bytes : 17 03 03 02 00 bd f6 f0 32 84 32 3a 44 43 49 76 93 25 2c bd 79 2c 69 c4
+      record type : 0x17 application_data, version 0x0303
+      entropy     : 7.941 bits/byte (8.0 = random) -> no readable fields
+    => attacker gets ciphertext only; nothing to replay, no credentials.
+
+Mitigation in SecureVault: HTTPS only on 8443, HSTS header, port 80 blocked at the server firewall.
+WARNING: No libpcap provider available ! pcap won't be used

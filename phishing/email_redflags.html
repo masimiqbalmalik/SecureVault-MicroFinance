@@ -1,0 +1,17 @@
+<html><head><meta charset="utf-8"><title>Debrief: how to spot this email</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:30px auto;color:#222}
+.flag{border-left:4px solid #b42318;background:#fef3f2;padding:8px 12px;margin:10px 0}
+h1{color:#0f6e5c}</style></head><body>
+<h1>That was a training exercise</h1>
+<p>Thank you for taking part. Nothing you typed was sent or stored. Here is what gave the email away:</p>
+<div class="flag"><b>1. Look-alike sender domain.</b> <code>securevau1t-lab.com</code> uses the digit 1 instead of the letter l, and it is not our domain.</div>
+<div class="flag"><b>2. Urgency and threat.</b> "Expires today", "will be suspended". Pressure is meant to stop you thinking.</div>
+<div class="flag"><b>3. Generic greeting.</b> "Dear Colleague". Our IT desk uses your name.</div>
+<div class="flag"><b>4. Asks for your password via a link.</b> SecureVault IT never asks for your password or authenticator code by email. MFA re-enrolment is done in person.</div>
+<div class="flag"><b>5. Link does not go to https://securevault.lab.</b> Hover before you click: the real address appears in the status bar.</div>
+<div class="flag"><b>6. Authentication results.</b> The message headers show SPF/DKIM/DMARC did not pass for the claimed sender.</div>
+<h2>What to do next time</h2>
+<ol><li>Do not click. Open SecureVault yourself from your bookmark.</li>
+<li>Forward the email to the security mailbox (or use the "Report phishing" button).</li>
+<li>If you already typed your password somewhere, tell IT immediately: they will end your sessions and reset it. Your authenticator still protects the account in the meantime.</li></ol>
+</body></html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon %}
+{% block title %}{{ code }}{% endblock %}
+{% block mainclass %}{{ 'page' if g.user else 'solo' }}{% endblock %}
+{% block content %}
+<div class="errcard">
+  <p class="errcode">Error {{ code }}</p>
+  {% if code == 403 %}<h1>This page isn't part of your role</h1><p>Your account doesn't have access to this page. The attempt has been recorded in the audit trail. If you need it for your work, ask your manager to request access from IT operations.</p>
+  {% elif code == 400 %}<h1>Request rejected</h1><p>The form was missing its security token, which can happen after a long pause. Go back, reload the page and try again.</p>
+  {% elif code == 404 %}<h1>Not found</h1><p>That page or record doesn't exist.</p>
+  {% elif code == 429 %}<h1>Too many attempts</h1><p>Wait a minute and try again.</p>
+  {% else %}<h1>Something went wrong</h1><p>The error was logged and no data was changed.</p>{% endif %}
+  <a class="btn" href="{{ url_for('index') }}">Back to SecureVault {{ icon('arrow', 15) }}</a>
+</div>
+{% endblock %}

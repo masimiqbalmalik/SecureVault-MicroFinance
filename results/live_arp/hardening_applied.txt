@@ -1,0 +1,42 @@
+=== BEFORE hardening (Linux defaults) ===
+  net.ipv4.conf.all.rp_filter            = 0
+  net.ipv4.conf.all.accept_redirects     = 0
+  net.ipv4.conf.all.send_redirects       = 1
+  net.ipv4.conf.all.accept_source_route  = 0
+  net.ipv4.conf.all.arp_ignore           = 0
+  net.ipv4.conf.all.arp_announce         = 0
+  net.ipv4.tcp_syncookies               = 1
+
+=== apply net.ipv4 hardening from harden_linux_server.sh ===
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.tcp_syncookies = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+
+=== AFTER hardening ===
+  net.ipv4.conf.all.rp_filter            = 1
+  net.ipv4.conf.all.accept_redirects     = 0
+  net.ipv4.conf.all.send_redirects       = 0
+  net.ipv4.conf.all.accept_source_route  = 0
+  net.ipv4.conf.all.arp_ignore           = 1
+  net.ipv4.conf.all.arp_announce         = 2
+  net.ipv4.tcp_syncookies               = 1
+
+=== pin the gateway MAC (ARP-spoof prevention), then show the permanent entry ===
+192.168.56.1 dev eth0 lladdr 08:00:27:00:00:01 PERMANENT 
+
+=== full baseline preview (ufw/systemd/fail2ban parts; applied on a real VM) ===
++ ufw --force reset
++ ufw default deny incoming
++ ufw default allow outgoing
++ ufw allow from 192.168.56.0/24 to any port 8443 proto tcp comment 'SecureVault HTTPS'
++ ufw limit from 192.168.56.21 to any port 22 proto tcp comment 'SSH admin, rate limited'
++ ufw deny 80/tcp comment 'no plaintext HTTP'
++ ufw logging medium
++ ufw --force enable
++ iptables -I INPUT -p tcp --dport 8443 -m conntrack --ctstate NEW -m hashlimit --hashlimit-above 30/min --hashlimit-burst 40 --hashlimit-mode srcip --hashlimit-name sv8443 -j DROP
++ install -m 644 /tmp/99-securevault.conf /etc/sysctl.d/99-securevault.conf && sysctl --system >/dev/null

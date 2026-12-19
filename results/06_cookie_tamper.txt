@@ -1,0 +1,14 @@
+Legitimate login over TLS 1.2+ -> GET /me = 200
+Cookie: eyJfY3NyZiI6ImxXTjVOZnpia1kxVzFUeFJiWHpKU01yZWppX0pCSE9DM2ZI...
+
+Attacker decodes the cookie payload: {"_csrf":"lWN5NfzbkY1W1TxRbXzJSMreji_JBHOC3fHXcY2ZCjs","_permanent":true,"sid":"Zj9OmCwXPxw8OMYbwmzoOOkDK5JBkEI4hSUmd1hdNIg"}
+-> it holds only a random session id and a CSRF token; role and user live server-side.
+
+[Flip one character of the HMAC signature]
+   GET /me -> 302 redirect to /login?next=/me   => REJECTED, logged SESSION_COOKIE_TAMPERED
+[Forge payload {'role':'auditor'} with old signature]
+   GET /me -> 302 redirect to /login?next=/me   => REJECTED, logged SESSION_COOKIE_TAMPERED
+[Replay the valid cookie from a different browser]
+   GET /me -> 302 redirect to /login?next=/me   => REJECTED, logged SESSION_BINDING_MISMATCH
+
+Original browser after the replay attempt -> 302 /login?next=/me (session was revoked as a precaution)

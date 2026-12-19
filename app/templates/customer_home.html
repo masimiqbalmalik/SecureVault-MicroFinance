@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, avatar, status, card_head, sparkline %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <p class="crumb">My account</p>
+    <h1>Assalam-o-Alaikum, {{ c.full_name.split()[0] }}</h1>
+    <p class="intro">Your loans and details in one place. Only you and SecureVault loan officers can see them, and every view is recorded.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="kpi"><span>Your loans</span><b>{{ k.loans }}</b><em>{{ k.pending }} under review</em></div>
+  <div class="kpi"><span>Approved so far</span><b>{{ short(k.approved_value) }}<small>PKR</small></b><em>across all loans</em></div>
+  <div class="kpi"><span>On-time repayments</span><b>{{ k.on_time }}<small>%</small></b>{{ sparkline(k.hist_series, 'gold') }}</div>
+</section>
+<div class="grid2 wide-left">
+  <section class="card">
+    {{ card_head('wallet', 'teal', 'My loans') }}
+    <table class="tbl">
+      <thead><tr><th>Loan</th><th class="r">Amount</th><th>Term</th><th>Purpose</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for l in loans %}<tr><td>#{{ l.id }}</td><td class="r tnum">{{ fmt(l.amount) }}</td><td>{{ l.term_months }} mo</td><td>{{ l.purpose }}</td><td>{{ status(l.status) }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">No loans yet. Apply on the right; a decision usually takes one working day.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <footer class="cf">Decisions are signed by the reviewing officer</footer>
+  </section>
+  <section class="card">
+    {{ card_head('arrow', 'navy', 'Apply for a loan', 'PKR 5,000 to 1,000,000') }}
+    <form method="post" action="{{ url_for('customer_apply') }}" class="pad">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>Amount (PKR)<input name="amount" type="number" min="5000" max="1000000" step="1000" required placeholder="50,000"></label>
+      <label>Term
+        <select name="term_months">{% for t in [3,6,12,18,24] %}<option value="{{ t }}">{{ t }} months</option>{% endfor %}</select>
+      </label>
+      <label>What is it for?<input name="purpose" maxlength="120" required placeholder="e.g. stock for my shop"></label>
+      <button class="primary">Submit application</button>
+    </form>
+  </section>
+</div>
+<div class="grid2">
+  <section class="card">
+    {{ card_head('user', 'indigo', 'My details') }}
+    <dl class="kv">
+      <dt>Full name</dt><dd>{{ c.full_name }}</dd>
+      <dt>CNIC</dt><dd class="tnum">{{ c.national_id }}</dd>
+      <dt>Mobile</dt><dd class="tnum">{{ c.phone }}</dd>
+      <dt>Monthly income</dt><dd class="tnum">PKR {{ fmt(c.monthly_income) }}</dd>
+    </dl>
+    <footer class="cf">To change these, visit a branch with your CNIC</footer>
+  </section>
+  <section class="card">
+    {{ card_head('history', 'ochre', 'Repayment history', 'Last six months') }}
+    <div class="months">
+      {% for h in c.repayment_history %}<div class="m m-{{ h.status }}"><span>{{ h.month[5:] }}</span><i></i><em>{{ h.status }}</em></div>{% endfor %}
+    </div>
+    <footer class="cf">On-time repayments help future applications</footer>
+  </section>
+</div>
+{% endblock %}
